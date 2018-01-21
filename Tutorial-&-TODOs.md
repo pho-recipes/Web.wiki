@@ -29,12 +29,19 @@ Warning: Uncaught Pho\Framework\Exceptions\UnrecognizedSetOfParametersForFormati
 
 $founder->message($user, "hello! welcome to the group 2")
 
+## Create Group
+$group = $founder->create("Fenerbahce", "Fenerbahce fans are here");
 
 ## Open Questions: how to get comments of a page
 
+### 1
 $comments = $page->edges()->in(); //  with a filter?
 $page->getComments(); // does not exist
 $page->getCommenters(); // yes
 $user->getComments(); // yes
 // that's how it is architected.
 
+### 2
+$my_messages = $founder->getOutgoingMessages();
+$msg = $my_messages[0];
+echo $msg->getContent(); // does not work!? because getOutgoingMessage returns the sender, labels wrong!
